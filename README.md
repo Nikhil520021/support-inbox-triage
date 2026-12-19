@@ -2,6 +2,10 @@
 
 A local-first Node.js prototype for a support team. It categorizes emails, matches unambiguous service request IDs to the supplied field-service export, routes risky or unclear messages to people, and drafts evidence-based replies for straightforward service-status questions. It never sends messages and does not call an AI service.
 
+## Live review dashboard
+
+The interactive [review dashboard](https://nikhil520021.github.io/support-inbox-triage/) presents the fixture, ticket evidence, routing reason and suggested replies. It is a read-only demo using fictional data; it has no connection to an inbox and cannot send a reply. GitHub Actions deploys the static files in `site/` after pushes to `main`.
+
 ## Run
 
 Requires Node.js 20 or later. In this directory:

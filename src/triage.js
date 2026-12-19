@@ -98,6 +98,7 @@ async function main() {
   await Promise.all([
     writeFile(path.join(outDir, 'triage.json'), `${JSON.stringify(rows, null, 2)}\n`),
     writeFile(path.join(outDir, 'triage.csv'), toCsv(rows)),
+    writeFile(path.join(root, 'site/triage.json'), `${JSON.stringify(rows, null, 2)}\n`),
   ]);
   const held = rows.filter((r) => r.disposition === 'human_review').length;
   console.log(`Processed ${rows.length} messages: ${held} for human review, ${rows.length-held} drafts for review. No messages sent.`);

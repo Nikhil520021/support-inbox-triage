@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review-first support inbox triage demo using fictional sample data.">
+  <title>Kelvin Home Appliances · Inbox review</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="mark">K</span><span>Kelvin Home Appliances <small>SUPPORT OPERATIONS</small></span></div><span class="demo-tag">FICTIONAL DATA · REVIEW MODE</span></header>
+  <main>
+    <section class="intro"><div><p class="eyebrow">THURSDAY · 11 DEC 2026</p><h1>Inbox review</h1><p class="sub">A focused first pass: match service requests, draft supported status updates, and surface cases that need a person.</p></div><div class="snapshot"><span class="pulse"></span> Ticket export · 07:00 IST</div></section>
+    <section class="metrics" aria-label="Inbox summary">
+      <article><span>Messages reviewed</span><strong id="total">—</strong><small>All messages in sample</small></article>
+      <article class="accent"><span>Needs an agent</span><strong id="held">—</strong><small>Higher risk or unclear</small></article>
+      <article><span>Drafts to review</span><strong id="drafts">—</strong><small>No messages sent</small></article>
+      <article><span>Matched to ticket</span><strong id="matched">—</strong><small>Exact service request ID</small></article>
+    </section>
+    <section class="workspace">
+      <div class="queue">
+        <div class="queue-head"><div><h2>Inbox queue</h2><p id="queueCount">Loading messages…</p></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search inbox" aria-label="Search inbox"></label></div>
+        <div class="filters" role="group" aria-label="Filter messages"><button class="filter active" data-filter="all">All <b id="allCount">—</b></button><button class="filter" data-filter="human_review">Agent review <b id="humanCount">—</b></button><button class="filter" data-filter="draft_for_review">Drafts <b id="draftCount">—</b></button></div>
+        <div id="list" class="list" aria-live="polite"></div>
+      </div>
+      <aside id="detail" class="detail"><div class="empty"><span>↖</span><h3>Select a message</h3><p>Review the source email, ticket evidence and suggested reply.</p></div></aside>
+    </section>
+    <footer><span>Prototype · local rules · no AI service or email sending</span><a href="https://github.com/Nikhil520021/support-inbox-triage">Source code ↗</a></footer>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>
