@@ -1,0 +1,145 @@
+id,from,subject,ticket_id,category,priority,disposition,reason,draft,send_automatically
+"m-001","ana@example.test","Where is order 8041?","t-101","delivery","normal","draft_for_review","Routine acknowledgement can be reviewed before sending.","Hi ana,
+
+Thanks for contacting us about your delivery question. We’ve linked this to support ticket t-101. A support agent will review the details and follow up.
+
+Best,
+Support","false"
+"m-002","ben@example.test","Reset password link expired","t-102","account_change","normal","draft_for_review","Routine acknowledgement can be reviewed before sending.","Hi ben,
+
+Thanks for contacting us about your account request. We’ve linked this to support ticket t-102. A support agent will review the details and follow up.
+
+Best,
+Support","false"
+"m-003","cora@example.test","Refund still missing","t-103","billing","normal","human_review","Sensitive request or action; an agent must verify and decide.","Hi cora,
+
+Thanks for contacting us about your billing question. We’ve linked this to support ticket t-103. A support agent will review the details and follow up.
+
+Best,
+Support","false"
+"m-004","dev@example.test","App crashes on launch","t-104","other","normal","draft_for_review","Routine acknowledgement can be reviewed before sending.","Hi dev,
+
+Thanks for contacting us about your message. We’ve linked this to support ticket t-104. A support agent will review the details and follow up.
+
+Best,
+Support","false"
+"m-005","eli@example.test","Please cancel my subscription","t-105","billing","normal","human_review","Sensitive request or action; an agent must verify and decide.","Hi eli,
+
+Thanks for contacting us about your billing question. We’ve linked this to support ticket t-105. A support agent will review the details and follow up.
+
+Best,
+Support","false"
+"m-006","faye@example.test","Double charged","t-106","billing","high","human_review","Ticket priority is high; route to an agent.","Hi faye,
+
+Thanks for contacting us about your billing question. We’ve linked this to support ticket t-106. A support agent will review the details and follow up.
+
+Best,
+Support","false"
+"m-007","gus@example.test","Change shipping address","t-107","account_change","normal","draft_for_review","Routine acknowledgement can be reviewed before sending.","Hi gus,
+
+Thanks for contacting us about your account request. We’ve linked this to support ticket t-107. A support agent will review the details and follow up.
+
+Best,
+Support","false"
+"m-008","hana@example.test","Your site says my account is locked","t-108","security","high","human_review","Ticket priority is high; route to an agent.","Hi hana,
+
+Thanks for contacting us about your security concern. We’ve linked this to support ticket t-108. A support agent will review the details and follow up.
+
+Best,
+Support","false"
+"m-009","ivan@example.test","Feature request: dark mode","t-109","policy_question","low","draft_for_review","Routine acknowledgement can be reviewed before sending.","Hi ivan,
+
+Thanks for contacting us about your question. We’ve linked this to support ticket t-109. A support agent will review the details and follow up.
+
+Best,
+Support","false"
+"m-010","joy@example.test","Invoice copy","t-110","billing","low","draft_for_review","Routine acknowledgement can be reviewed before sending.","Hi joy,
+
+Thanks for contacting us about your billing question. We’ve linked this to support ticket t-110. A support agent will review the details and follow up.
+
+Best,
+Support","false"
+"m-011","kai@example.test","Package marked delivered but missing","t-111","delivery","high","human_review","Ticket priority is high; route to an agent.","Hi kai,
+
+Thanks for contacting us about your delivery question. We’ve linked this to support ticket t-111. A support agent will review the details and follow up.
+
+Best,
+Support","false"
+"m-012","lia@example.test","I was charged after cancelling","t-112","billing","high","human_review","Ticket priority is high; route to an agent.","Hi lia,
+
+Thanks for contacting us about your billing question. We’ve linked this to support ticket t-112. A support agent will review the details and follow up.
+
+Best,
+Support","false"
+"m-013","max@example.test","Can I return these shoes?","t-113","policy_question","normal","draft_for_review","Routine acknowledgement can be reviewed before sending.","Hi max,
+
+Thanks for contacting us about your question. We’ve linked this to support ticket t-113. A support agent will review the details and follow up.
+
+Best,
+Support","false"
+"m-014","nia@example.test","Possible security issue","t-114","security","urgent","human_review","Ticket priority is urgent; route to an agent.","Hi nia,
+
+Thanks for contacting us about your security concern. We’ve linked this to support ticket t-114. A support agent will review the details and follow up.
+
+Best,
+Support","false"
+"m-015","omar@example.test","Warranty claim","t-115","product_issue","normal","draft_for_review","Routine acknowledgement can be reviewed before sending.","Hi omar,
+
+Thanks for contacting us about the issue you reported. We’ve linked this to support ticket t-115. A support agent will review the details and follow up.
+
+Best,
+Support","false"
+"m-016","pia@example.test","Need to speak to a manager","t-116","escalation","high","human_review","Ticket priority is high; route to an agent.","Hi pia,
+
+Thanks for contacting us about your request. We’ve linked this to support ticket t-116. A support agent will review the details and follow up.
+
+Best,
+Support","false"
+"m-017","quinn@example.test","Promo code not working","t-117","product_issue","normal","draft_for_review","Routine acknowledgement can be reviewed before sending.","Hi quinn,
+
+Thanks for contacting us about the issue you reported. We’ve linked this to support ticket t-117. A support agent will review the details and follow up.
+
+Best,
+Support","false"
+"m-018","rae@example.test","Update email on account","t-118","account_change","high","human_review","Ticket priority is high; route to an agent.","Hi rae,
+
+Thanks for contacting us about your account request. We’ve linked this to support ticket t-118. A support agent will review the details and follow up.
+
+Best,
+Support","false"
+"m-019","sam@example.test","Order arrived damaged","t-119","delivery","normal","draft_for_review","Routine acknowledgement can be reviewed before sending.","Hi sam,
+
+Thanks for contacting us about your delivery question. We’ve linked this to support ticket t-119. A support agent will review the details and follow up.
+
+Best,
+Support","false"
+"m-020","tess@example.test","What's included in the starter plan?","t-120","policy_question","low","draft_for_review","Routine acknowledgement can be reviewed before sending.","Hi tess,
+
+Thanks for contacting us about your question. We’ve linked this to support ticket t-120. A support agent will review the details and follow up.
+
+Best,
+Support","false"
+"m-021","uma@example.test","I don't recognize this order","t-121","security","urgent","human_review","Ticket priority is urgent; route to an agent.","Hi uma,
+
+Thanks for contacting us about your security concern. We’ve linked this to support ticket t-121. A support agent will review the details and follow up.
+
+Best,
+Support","false"
+"m-022","vic@example.test","Late delivery for event","t-122","delivery","high","human_review","Ticket priority is high; route to an agent.","Hi vic,
+
+Thanks for contacting us about your delivery question. We’ve linked this to support ticket t-122. A support agent will review the details and follow up.
+
+Best,
+Support","false"
+"m-023","wen@example.test","Can't export my data","t-123","account_change","high","human_review","Ticket priority is high; route to an agent.","Hi wen,
+
+Thanks for contacting us about your account request. We’ve linked this to support ticket t-123. A support agent will review the details and follow up.
+
+Best,
+Support","false"
+"m-024","xiu@example.test","Thanks!","t-124","positive_feedback","low","draft_for_review","Routine acknowledgement can be reviewed before sending.","Hi xiu,
+
+Thanks for letting us know. I’m glad the replacement is working well.
+
+Best,
+Support","false"

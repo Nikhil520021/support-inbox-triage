@@ -1,0 +1,7 @@
+{
+  "name": "support-inbox-triage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "run": "node src/triage.js", "test": "node --test" }
+}

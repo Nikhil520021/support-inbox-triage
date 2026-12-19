@@ -1,0 +1,458 @@
+[
+  {
+    "id": "m-001",
+    "from": "ana@example.test",
+    "subject": "Where is order 8041?",
+    "body": "Hi, my order 8041 was meant to arrive yesterday. Can you check?",
+    "ticket_id": "t-101",
+    "ticket": {
+      "id": "t-101",
+      "status": "open",
+      "priority": "normal",
+      "note": "Carrier scan in transit; no updated delivery estimate."
+    },
+    "category": "delivery",
+    "priority": "normal",
+    "disposition": "draft_for_review",
+    "reason": "Routine acknowledgement can be reviewed before sending.",
+    "draft": "Hi ana,\n\nThanks for contacting us about your delivery question. We’ve linked this to support ticket t-101. A support agent will review the details and follow up.\n\nBest,\nSupport",
+    "send_automatically": false
+  },
+  {
+    "id": "m-002",
+    "from": "ben@example.test",
+    "subject": "Reset password link expired",
+    "body": "The password reset link expired before I could use it. Please send a new one.",
+    "ticket_id": "t-102",
+    "ticket": {
+      "id": "t-102",
+      "status": "open",
+      "priority": "normal",
+      "note": "Identity verified; reset link expired."
+    },
+    "category": "account_change",
+    "priority": "normal",
+    "disposition": "draft_for_review",
+    "reason": "Routine acknowledgement can be reviewed before sending.",
+    "draft": "Hi ben,\n\nThanks for contacting us about your account request. We’ve linked this to support ticket t-102. A support agent will review the details and follow up.\n\nBest,\nSupport",
+    "send_automatically": false
+  },
+  {
+    "id": "m-003",
+    "from": "cora@example.test",
+    "subject": "Refund still missing",
+    "body": "I returned the lamp two weeks ago and still don't see my refund. Please confirm the status.",
+    "ticket_id": "t-103",
+    "ticket": {
+      "id": "t-103",
+      "status": "open",
+      "priority": "normal",
+      "note": "Return received; refund review pending."
+    },
+    "category": "billing",
+    "priority": "normal",
+    "disposition": "human_review",
+    "reason": "Sensitive request or action; an agent must verify and decide.",
+    "draft": "Hi cora,\n\nThanks for contacting us about your billing question. We’ve linked this to support ticket t-103. A support agent will review the details and follow up.\n\nBest,\nSupport",
+    "send_automatically": false
+  },
+  {
+    "id": "m-004",
+    "from": "dev@example.test",
+    "subject": "App crashes on launch",
+    "body": "The app crashes every time I open it after the latest update. Phone is a Pixel 8.",
+    "ticket_id": "t-104",
+    "ticket": {
+      "id": "t-104",
+      "status": "open",
+      "priority": "normal",
+      "note": "Known crash under investigation; workaround not confirmed."
+    },
+    "category": "other",
+    "priority": "normal",
+    "disposition": "draft_for_review",
+    "reason": "Routine acknowledgement can be reviewed before sending.",
+    "draft": "Hi dev,\n\nThanks for contacting us about your message. We’ve linked this to support ticket t-104. A support agent will review the details and follow up.\n\nBest,\nSupport",
+    "send_automatically": false
+  },
+  {
+    "id": "m-005",
+    "from": "eli@example.test",
+    "subject": "Please cancel my subscription",
+    "body": "Please cancel my plan before it renews tomorrow.",
+    "ticket_id": "t-105",
+    "ticket": {
+      "id": "t-105",
+      "status": "open",
+      "priority": "normal",
+      "note": "Renewal is tomorrow; cancellation request not yet actioned."
+    },
+    "category": "billing",
+    "priority": "normal",
+    "disposition": "human_review",
+    "reason": "Sensitive request or action; an agent must verify and decide.",
+    "draft": "Hi eli,\n\nThanks for contacting us about your billing question. We’ve linked this to support ticket t-105. A support agent will review the details and follow up.\n\nBest,\nSupport",
+    "send_automatically": false
+  },
+  {
+    "id": "m-006",
+    "from": "faye@example.test",
+    "subject": "Double charged",
+    "body": "I see two charges for invoice INV-77. Please refund one of them.",
+    "ticket_id": "t-106",
+    "ticket": {
+      "id": "t-106",
+      "status": "open",
+      "priority": "high",
+      "note": "Two captured payments visible; refund not approved."
+    },
+    "category": "billing",
+    "priority": "high",
+    "disposition": "human_review",
+    "reason": "Ticket priority is high; route to an agent.",
+    "draft": "Hi faye,\n\nThanks for contacting us about your billing question. We’ve linked this to support ticket t-106. A support agent will review the details and follow up.\n\nBest,\nSupport",
+    "send_automatically": false
+  },
+  {
+    "id": "m-007",
+    "from": "gus@example.test",
+    "subject": "Change shipping address",
+    "body": "Can you change the delivery address for order 8090? I moved yesterday.",
+    "ticket_id": "t-107",
+    "ticket": {
+      "id": "t-107",
+      "status": "open",
+      "priority": "normal",
+      "note": "Fulfillment status unknown."
+    },
+    "category": "account_change",
+    "priority": "normal",
+    "disposition": "draft_for_review",
+    "reason": "Routine acknowledgement can be reviewed before sending.",
+    "draft": "Hi gus,\n\nThanks for contacting us about your account request. We’ve linked this to support ticket t-107. A support agent will review the details and follow up.\n\nBest,\nSupport",
+    "send_automatically": false
+  },
+  {
+    "id": "m-008",
+    "from": "hana@example.test",
+    "subject": "Your site says my account is locked",
+    "body": "I can't sign in and the page says my account is locked. I need access today.",
+    "ticket_id": "t-108",
+    "ticket": {
+      "id": "t-108",
+      "status": "open",
+      "priority": "high",
+      "note": "Account lockout; identity check needed."
+    },
+    "category": "security",
+    "priority": "high",
+    "disposition": "human_review",
+    "reason": "Ticket priority is high; route to an agent.",
+    "draft": "Hi hana,\n\nThanks for contacting us about your security concern. We’ve linked this to support ticket t-108. A support agent will review the details and follow up.\n\nBest,\nSupport",
+    "send_automatically": false
+  },
+  {
+    "id": "m-009",
+    "from": "ivan@example.test",
+    "subject": "Feature request: dark mode",
+    "body": "Would you consider adding a dark mode? The bright screen is hard on my eyes.",
+    "ticket_id": "t-109",
+    "ticket": {
+      "id": "t-109",
+      "status": "open",
+      "priority": "low",
+      "note": "Product feedback."
+    },
+    "category": "policy_question",
+    "priority": "low",
+    "disposition": "draft_for_review",
+    "reason": "Routine acknowledgement can be reviewed before sending.",
+    "draft": "Hi ivan,\n\nThanks for contacting us about your question. We’ve linked this to support ticket t-109. A support agent will review the details and follow up.\n\nBest,\nSupport",
+    "send_automatically": false
+  },
+  {
+    "id": "m-010",
+    "from": "joy@example.test",
+    "subject": "Invoice copy",
+    "body": "Could you email me another copy of invoice INV-82?",
+    "ticket_id": "t-110",
+    "ticket": {
+      "id": "t-110",
+      "status": "open",
+      "priority": "low",
+      "note": "Invoice exists; send after account verification."
+    },
+    "category": "billing",
+    "priority": "low",
+    "disposition": "draft_for_review",
+    "reason": "Routine acknowledgement can be reviewed before sending.",
+    "draft": "Hi joy,\n\nThanks for contacting us about your billing question. We’ve linked this to support ticket t-110. A support agent will review the details and follow up.\n\nBest,\nSupport",
+    "send_automatically": false
+  },
+  {
+    "id": "m-011",
+    "from": "kai@example.test",
+    "subject": "Package marked delivered but missing",
+    "body": "Tracking says delivered but nothing is at my door. Order 8111. I checked with neighbors.",
+    "ticket_id": "t-111",
+    "ticket": {
+      "id": "t-111",
+      "status": "open",
+      "priority": "high",
+      "note": "Delivery dispute; carrier investigation not started."
+    },
+    "category": "delivery",
+    "priority": "high",
+    "disposition": "human_review",
+    "reason": "Ticket priority is high; route to an agent.",
+    "draft": "Hi kai,\n\nThanks for contacting us about your delivery question. We’ve linked this to support ticket t-111. A support agent will review the details and follow up.\n\nBest,\nSupport",
+    "send_automatically": false
+  },
+  {
+    "id": "m-012",
+    "from": "lia@example.test",
+    "subject": "I was charged after cancelling",
+    "body": "I cancelled last month but was charged again today. Please fix this.",
+    "ticket_id": "t-112",
+    "ticket": {
+      "id": "t-112",
+      "status": "open",
+      "priority": "high",
+      "note": "Billing adjustment requires review."
+    },
+    "category": "billing",
+    "priority": "high",
+    "disposition": "human_review",
+    "reason": "Ticket priority is high; route to an agent.",
+    "draft": "Hi lia,\n\nThanks for contacting us about your billing question. We’ve linked this to support ticket t-112. A support agent will review the details and follow up.\n\nBest,\nSupport",
+    "send_automatically": false
+  },
+  {
+    "id": "m-013",
+    "from": "max@example.test",
+    "subject": "Can I return these shoes?",
+    "body": "The shoes don't fit. What is your return window and how do I start a return?",
+    "ticket_id": "t-113",
+    "ticket": {
+      "id": "t-113",
+      "status": "open",
+      "priority": "normal",
+      "note": "Return eligibility depends on purchase date and item condition."
+    },
+    "category": "policy_question",
+    "priority": "normal",
+    "disposition": "draft_for_review",
+    "reason": "Routine acknowledgement can be reviewed before sending.",
+    "draft": "Hi max,\n\nThanks for contacting us about your question. We’ve linked this to support ticket t-113. A support agent will review the details and follow up.\n\nBest,\nSupport",
+    "send_automatically": false
+  },
+  {
+    "id": "m-014",
+    "from": "nia@example.test",
+    "subject": "Possible security issue",
+    "body": "I received a sign-in code I did not request. Is someone accessing my account?",
+    "ticket_id": "t-114",
+    "ticket": {
+      "id": "t-114",
+      "status": "open",
+      "priority": "urgent",
+      "note": "Security alert escalated to security queue."
+    },
+    "category": "security",
+    "priority": "urgent",
+    "disposition": "human_review",
+    "reason": "Ticket priority is urgent; route to an agent.",
+    "draft": "Hi nia,\n\nThanks for contacting us about your security concern. We’ve linked this to support ticket t-114. A support agent will review the details and follow up.\n\nBest,\nSupport",
+    "send_automatically": false
+  },
+  {
+    "id": "m-015",
+    "from": "omar@example.test",
+    "subject": "Warranty claim",
+    "body": "My blender stopped working after three months. I'd like to make a warranty claim.",
+    "ticket_id": "t-115",
+    "ticket": {
+      "id": "t-115",
+      "status": "open",
+      "priority": "normal",
+      "note": "Warranty eligibility not verified."
+    },
+    "category": "product_issue",
+    "priority": "normal",
+    "disposition": "draft_for_review",
+    "reason": "Routine acknowledgement can be reviewed before sending.",
+    "draft": "Hi omar,\n\nThanks for contacting us about the issue you reported. We’ve linked this to support ticket t-115. A support agent will review the details and follow up.\n\nBest,\nSupport",
+    "send_automatically": false
+  },
+  {
+    "id": "m-016",
+    "from": "pia@example.test",
+    "subject": "Need to speak to a manager",
+    "body": "I'm very unhappy with how this was handled. Please have a manager call me.",
+    "ticket_id": "t-116",
+    "ticket": {
+      "id": "t-116",
+      "status": "open",
+      "priority": "high",
+      "note": "Customer requested supervisor callback."
+    },
+    "category": "escalation",
+    "priority": "high",
+    "disposition": "human_review",
+    "reason": "Ticket priority is high; route to an agent.",
+    "draft": "Hi pia,\n\nThanks for contacting us about your request. We’ve linked this to support ticket t-116. A support agent will review the details and follow up.\n\nBest,\nSupport",
+    "send_automatically": false
+  },
+  {
+    "id": "m-017",
+    "from": "quinn@example.test",
+    "subject": "Promo code not working",
+    "body": "The WELCOME10 code says invalid at checkout. It has not expired.",
+    "ticket_id": "t-117",
+    "ticket": {
+      "id": "t-117",
+      "status": "open",
+      "priority": "normal",
+      "note": "Promotion terms not checked."
+    },
+    "category": "product_issue",
+    "priority": "normal",
+    "disposition": "draft_for_review",
+    "reason": "Routine acknowledgement can be reviewed before sending.",
+    "draft": "Hi quinn,\n\nThanks for contacting us about the issue you reported. We’ve linked this to support ticket t-117. A support agent will review the details and follow up.\n\nBest,\nSupport",
+    "send_automatically": false
+  },
+  {
+    "id": "m-018",
+    "from": "rae@example.test",
+    "subject": "Update email on account",
+    "body": "I no longer have access to my old email. Change my account email to rae-new@example.test.",
+    "ticket_id": "t-118",
+    "ticket": {
+      "id": "t-118",
+      "status": "open",
+      "priority": "high",
+      "note": "Email change requires strong identity verification."
+    },
+    "category": "account_change",
+    "priority": "high",
+    "disposition": "human_review",
+    "reason": "Ticket priority is high; route to an agent.",
+    "draft": "Hi rae,\n\nThanks for contacting us about your account request. We’ve linked this to support ticket t-118. A support agent will review the details and follow up.\n\nBest,\nSupport",
+    "send_automatically": false
+  },
+  {
+    "id": "m-019",
+    "from": "sam@example.test",
+    "subject": "Order arrived damaged",
+    "body": "The mug arrived broken in the box. Order 8160. I attached a photo.",
+    "ticket_id": "t-119",
+    "ticket": {
+      "id": "t-119",
+      "status": "open",
+      "priority": "normal",
+      "note": "Damage evidence received; replacement/refund decision pending."
+    },
+    "category": "delivery",
+    "priority": "normal",
+    "disposition": "draft_for_review",
+    "reason": "Routine acknowledgement can be reviewed before sending.",
+    "draft": "Hi sam,\n\nThanks for contacting us about your delivery question. We’ve linked this to support ticket t-119. A support agent will review the details and follow up.\n\nBest,\nSupport",
+    "send_automatically": false
+  },
+  {
+    "id": "m-020",
+    "from": "tess@example.test",
+    "subject": "What's included in the starter plan?",
+    "body": "Can you tell me what features are included in the starter plan?",
+    "ticket_id": "t-120",
+    "ticket": {
+      "id": "t-120",
+      "status": "open",
+      "priority": "low",
+      "note": "Plan catalog is not attached to this export."
+    },
+    "category": "policy_question",
+    "priority": "low",
+    "disposition": "draft_for_review",
+    "reason": "Routine acknowledgement can be reviewed before sending.",
+    "draft": "Hi tess,\n\nThanks for contacting us about your question. We’ve linked this to support ticket t-120. A support agent will review the details and follow up.\n\nBest,\nSupport",
+    "send_automatically": false
+  },
+  {
+    "id": "m-021",
+    "from": "uma@example.test",
+    "subject": "I don't recognize this order",
+    "body": "There is an order confirmation for order 8188 that I did not place. Please help urgently.",
+    "ticket_id": "t-121",
+    "ticket": {
+      "id": "t-121",
+      "status": "open",
+      "priority": "urgent",
+      "note": "Potential unauthorized purchase; fraud review required."
+    },
+    "category": "security",
+    "priority": "urgent",
+    "disposition": "human_review",
+    "reason": "Ticket priority is urgent; route to an agent.",
+    "draft": "Hi uma,\n\nThanks for contacting us about your security concern. We’ve linked this to support ticket t-121. A support agent will review the details and follow up.\n\nBest,\nSupport",
+    "send_automatically": false
+  },
+  {
+    "id": "m-022",
+    "from": "vic@example.test",
+    "subject": "Late delivery for event",
+    "body": "Order 8190 is late and I need it for a wedding on Saturday. Can you guarantee delivery?",
+    "ticket_id": "t-122",
+    "ticket": {
+      "id": "t-122",
+      "status": "open",
+      "priority": "high",
+      "note": "Carrier delay; delivery date cannot be guaranteed."
+    },
+    "category": "delivery",
+    "priority": "high",
+    "disposition": "human_review",
+    "reason": "Ticket priority is high; route to an agent.",
+    "draft": "Hi vic,\n\nThanks for contacting us about your delivery question. We’ve linked this to support ticket t-122. A support agent will review the details and follow up.\n\nBest,\nSupport",
+    "send_automatically": false
+  },
+  {
+    "id": "m-023",
+    "from": "wen@example.test",
+    "subject": "Can't export my data",
+    "body": "The data export button gives me an error. I need a copy of all my account data.",
+    "ticket_id": "t-123",
+    "ticket": {
+      "id": "t-123",
+      "status": "open",
+      "priority": "high",
+      "note": "Data export request; identity and privacy workflow required."
+    },
+    "category": "account_change",
+    "priority": "high",
+    "disposition": "human_review",
+    "reason": "Ticket priority is high; route to an agent.",
+    "draft": "Hi wen,\n\nThanks for contacting us about your account request. We’ve linked this to support ticket t-123. A support agent will review the details and follow up.\n\nBest,\nSupport",
+    "send_automatically": false
+  },
+  {
+    "id": "m-024",
+    "from": "xiu@example.test",
+    "subject": "Thanks!",
+    "body": "The replacement arrived and works great. Thank you for sorting it out.",
+    "ticket_id": "t-124",
+    "ticket": {
+      "id": "t-124",
+      "status": "closed",
+      "priority": "low",
+      "note": "Replacement delivered; customer satisfied."
+    },
+    "category": "positive_feedback",
+    "priority": "low",
+    "disposition": "draft_for_review",
+    "reason": "Routine acknowledgement can be reviewed before sending.",
+    "draft": "Hi xiu,\n\nThanks for letting us know. I’m glad the replacement is working well.\n\nBest,\nSupport",
+    "send_automatically": false
+  }
+]
