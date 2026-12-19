@@ -3,53 +3,82 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const norm = (s) => `${s ?? ''}`.toLowerCase();
+const normalize = (s) => String(s ?? '').toLowerCase();
 
-const rules = [
-  ['security', /\b(hack|security|sign-in code|unauthori[sz]ed|don't recognize|did not place|fraud|account is locked)\b/i],
-  ['billing', /\b(refund|charge|charged|billing|invoice|payment|subscription|cancel)\b/i],
-  ['account_change', /\b(change my account email|change.*address|update email|data export|account data|reset password)\b/i],
-  ['delivery', /\b(order|delivery|delivered|package|shipping|carrier|tracking)\b/i],
-  ['product_issue', /\b(crash|broken|stopped working|damaged|warranty|error|not working)\b/i],
-  ['policy_question', /\b(return|return window|promo code|plan|features|dark mode)\b/i],
-  ['escalation', /\b(manager|supervisor|unhappy|unacceptable|complaint)\b/i],
-  ['positive_feedback', /\b(thanks|thank you|works great|sorted it out)\b/i],
+export function extractTicketIds(text) {
+  return [...new Set([...String(text).matchAll(/\bSR[-\s]?(\d{5})\b/gi)].map((m) => `SR-${m[1]}`))];
+}
+
+const patterns = [
+  ['safety', /burning|smell|smoke|spark|shock|fire|unsafe/i],
+  ['complaint', /consumer forum|rude|behaviour|third visit|third mail|very disappointed|again/i],
+  ['refund', /refund|money back|returned/i],
+  ['cancel_request', /cancel my service|cancel.*ticket/i],
+  ['account_or_identity', /aadhaar|identity|personal data/i],
+  ['payment_vendor', /invoice .*overdue|payment reminder|arrange payment/i],
+  ['sales_or_partnership', /partnership|15 minutes|platform/i],
+  ['service_status', /status|when.*visit|when.*service|technician|kab aayega|kab hoga|service date|confirm.*tomorrow|scheduled/i],
+  ['installation', /installation|install/i],
 ];
-const sensitive = /\b(hack|security|sign-in code|unauthori[sz]ed|don't recognize|did not place|fraud|refund|charged|charge|billing|payment|subscription|cancel|account is locked|change.*email|data export|account data|manager|supervisor|guarantee|guaranteed|legal|lawsuit|injur|medical)\b/i;
 
-function classify(message, ticket) {
-  const text = `${message.subject} ${message.body}`;
-  const category = rules.find(([, pattern]) => pattern.test(text))?.[0] ?? 'other';
-  const priority = ticket?.priority ?? 'normal';
-  const needsHuman = sensitive.test(text) || ['high', 'urgent'].includes(priority) || !ticket;
-  const reason = !ticket ? 'No matching ticket; verify identity and context.'
-    : ['high', 'urgent'].includes(priority) ? `Ticket priority is ${priority}; route to an agent.`
-    : sensitive.test(text) ? 'Sensitive request or action; an agent must verify and decide.'
-    : 'Routine acknowledgement can be reviewed before sending.';
-  return { category, priority, disposition: needsHuman ? 'human_review' : 'draft_for_review', reason };
+function classify(message) {
+  const text = `${message.subject}\n${message.body}`;
+  return patterns.find(([, pattern]) => pattern.test(text))?.[0] ?? 'other';
 }
 
-function draft(message, category, ticket) {
-  const greeting = `Hi ${message.from.split('@')[0]},`;
-  if (category === 'positive_feedback') return `${greeting}\n\nThanks for letting us know. I’m glad the replacement is working well.\n\nBest,\nSupport`;
-  // No operational actions, policy promises, or account-specific facts are asserted.
-  const topic = ({ delivery: 'your delivery question', product_issue: 'the issue you reported', billing: 'your billing question', account_change: 'your account request', policy_question: 'your question', escalation: 'your request', security: 'your security concern' })[category] ?? 'your message';
-  const status = ticket ? `We’ve linked this to support ticket ${ticket.id}.` : 'We could not match this message to a support ticket.';
-  return `${greeting}\n\nThanks for contacting us about ${topic}. ${status} A support agent will review the details and follow up.\n\nBest,\nSupport`;
+function needsAgent(category, message, ticket, duplicateCount, matchingIds) {
+  if (category === 'safety') return 'Safety concern: urgent agent review; do not give a safety assurance.';
+  if (category === 'complaint') return 'Complaint or repeated contact: route to a person for investigation and response.';
+  if (category === 'refund' || category === 'cancel_request') return 'Financial or service change requested; export cannot authorize the action.';
+  if (category === 'account_or_identity') return 'Sensitive identity information: use an approved secure process; do not repeat or request ID by email.';
+  if (category === 'payment_vendor' || category === 'sales_or_partnership') return 'Not a routine customer service request; route to the appropriate team.';
+  if (matchingIds.length > 1) return 'Multiple ticket references found; confirm which ticket the customer means.';
+  if (matchingIds.length === 0 && /SR[-\s]?\d/i.test(message.body)) return 'Ticket reference is incomplete or malformed; do not guess a match.';
+  if (!ticket) return 'No matching ticket in this export; verify before replying with account-specific information.';
+  if (duplicateCount > 1) return `Repeated contact on ${ticket.ticket}; prioritize a human follow-up.`;
+  if (category !== 'service_status') return 'Intent is outside the status workflow or needs policy information.';
+  if (!['scheduled', 'awaiting_part', 'unassigned', 'awaiting_documents', 'closed'].includes(ticket.status)) return 'Ticket status needs interpretation by an agent.';
+  return '';
 }
 
-export function triage(messages, tickets) {
-  const byId = new Map(tickets.map((ticket) => [ticket.id, ticket]));
-  return messages.map((message) => {
-    const ticket = byId.get(message.ticket_id);
-    const result = classify(message, ticket);
-    return { ...message, ticket: ticket ?? null, ...result, draft: draft(message, result.category, ticket), send_automatically: false };
+function makeDraft(message, category, ticket, holdReason) {
+  if (holdReason) return '';
+  if (category !== 'service_status' || !ticket) return '';
+  const greeting = 'Hello,';
+  if (ticket.status === 'scheduled' && ticket.visit_date && ticket.slot) {
+    return `${greeting}\nOur field-service export (updated ${ticket.exported_at}) shows ticket ${ticket.ticket} for ${ticket.product} scheduled on ${ticket.visit_date}, ${ticket.slot}. This is the latest status in that export; we cannot confirm live technician location from it.\n\nPlease reply if this appointment no longer works for you.\nSupport`;
+  }
+  if (ticket.status === 'awaiting_part') {
+    return `${greeting}\nThe latest export shows ticket ${ticket.ticket} for ${ticket.product} is awaiting a part. It does not include an estimated visit date. Our team will need to confirm the next update.\n\nSupport`;
+  }
+  if (ticket.status === 'unassigned') {
+    return `${greeting}\nThe latest export shows ticket ${ticket.ticket} for ${ticket.product} has not yet been assigned a technician. We are asking the service team to confirm the next step.\n\nSupport`;
+  }
+  return '';
+}
+
+export function triage(inbox, tickets, exportedAt) {
+  const byTicket = new Map(tickets.map((ticket) => [ticket.ticket, { ...ticket, exported_at: exportedAt }]));
+  const counts = new Map();
+  const found = inbox.map((message) => extractTicketIds(`${message.subject}\n${message.body}`));
+  for (const ids of found) for (const id of ids) counts.set(id, (counts.get(id) ?? 0) + 1);
+  return inbox.map((message, index) => {
+    const ids = found[index];
+    const category = classify(message);
+    const ticket = ids.length === 1 ? byTicket.get(ids[0]) ?? null : null;
+    const holdReason = needsAgent(category, message, ticket, ticket ? counts.get(ticket.ticket) : 0, ids);
+    return {
+      id: message.id, received: message.received, subject: message.subject, body: message.body,
+      category, ticket_id: ticket?.ticket ?? ids[0] ?? null, ticket: ticket ?? null,
+      disposition: holdReason ? 'human_review' : 'draft_for_review', reason: holdReason || 'Routine service-status request matched to a ticket; verify the export is still current.',
+      draft: makeDraft(message, category, ticket, holdReason), send_automatically: false,
+    };
   });
 }
 
 function csvCell(value) { return `"${String(value ?? '').replaceAll('"', '""')}"`; }
 function toCsv(rows) {
-  const columns = ['id','from','subject','ticket_id','category','priority','disposition','reason','draft','send_automatically'];
+  const columns = ['id','received','subject','body','category','ticket_id','disposition','reason','draft','send_automatically'];
   return [columns.join(','), ...rows.map((row) => columns.map((key) => csvCell(row[key])).join(','))].join('\n') + '\n';
 }
 
@@ -57,18 +86,21 @@ async function main() {
   const inboxPath = path.resolve(process.argv[2] ?? path.join(root, 'data/client-inbox.json'));
   const ticketsPath = path.resolve(process.argv[3] ?? path.join(root, 'data/tickets.json'));
   const outDir = path.resolve(process.argv[4] ?? path.join(root, 'output'));
-  const [inbox, tickets] = await Promise.all([
+  const [clientData, ticketData] = await Promise.all([
     readFile(inboxPath, 'utf8').then(JSON.parse), readFile(ticketsPath, 'utf8').then(JSON.parse),
   ]);
-  if (!Array.isArray(inbox) || !Array.isArray(tickets)) throw new Error('Inbox and tickets must be JSON arrays.');
-  const rows = triage(inbox, tickets);
+  const messages = Array.isArray(clientData) ? clientData : clientData.inbox;
+  const tickets = Array.isArray(ticketData) ? ticketData : ticketData.tickets;
+  const exportedAt = ticketData.exported_at ?? ticketData.open_tickets_export?.exported_at ?? 'unknown';
+  if (!Array.isArray(messages) || !Array.isArray(tickets)) throw new Error('Inbox and tickets must contain JSON arrays.');
+  const rows = triage(messages, tickets, exportedAt);
   await mkdir(outDir, { recursive: true });
   await Promise.all([
     writeFile(path.join(outDir, 'triage.json'), `${JSON.stringify(rows, null, 2)}\n`),
     writeFile(path.join(outDir, 'triage.csv'), toCsv(rows)),
   ]);
   const held = rows.filter((r) => r.disposition === 'human_review').length;
-  console.log(`Processed ${rows.length} messages: ${held} for human review, ${rows.length-held} routine drafts. No messages sent.`);
+  console.log(`Processed ${rows.length} messages: ${held} for human review, ${rows.length-held} drafts for review. No messages sent.`);
   console.log(`Wrote ${path.join(outDir, 'triage.csv')} and triage.json`);
 }
 

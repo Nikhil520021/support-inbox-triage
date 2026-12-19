@@ -1,145 +1,51 @@
-id,from,subject,ticket_id,category,priority,disposition,reason,draft,send_automatically
-"m-001","ana@example.test","Where is order 8041?","t-101","delivery","normal","draft_for_review","Routine acknowledgement can be reviewed before sending.","Hi ana,
+id,received,subject,body,category,ticket_id,disposition,reason,draft,send_automatically
+"m01","2026-12-11T08:02:00+05:30","Where is my technician?","My AC service was booked for today between 10 and 1. Nobody has called. Ticket SR-40112. Please tell me when he will come.","service_status","SR-40112","human_review","Repeated contact on SR-40112; prioritize a human follow-up.","","false"
+"m02","2026-12-11T08:15:00+05:30","Refund","I returned the mixer grinder on 2 December, courier picked it up. Still no refund. Order KH-77821.","refund","","human_review","Financial or service change requested; export cannot authorize the action.","","false"
+"m03","2026-12-11T08:31:00+05:30","washing machine leaking AGAIN","This is the third visit. Third. The technician replaced the same pipe twice and it is leaking again. If this is not fixed this week I am going to the consumer forum. SR-39877. Call me on [REDACTED PHONE].","complaint","SR-39877","human_review","Complaint or repeated contact: route to a person for investigation and response.","","false"
+"m04","2026-12-11T08:47:00+05:30","technician kab aayega","Bhaiya mera fridge repair ka ticket SR-40130 hai, technician kab aayega? Kal se wait kar rahe hain.","service_status","SR-40130","draft_for_review","Routine service-status request matched to a ticket; verify the export is still current.","Hello,
+The latest export shows ticket SR-40130 for Refrigerator has not yet been assigned a technician. We are asking the service team to confirm the next step.
 
-Thanks for contacting us about your delivery question. We’ve linked this to support ticket t-101. A support agent will review the details and follow up.
-
-Best,
 Support","false"
-"m-002","ben@example.test","Reset password link expired","t-102","account_change","normal","draft_for_review","Routine acknowledgement can be reviewed before sending.","Hi ben,
+"m05","2026-12-11T09:05:00+05:30","Status of my service request","Hi, could you share the status of SR-40087? Thanks.","service_status","SR-40087","draft_for_review","Routine service-status request matched to a ticket; verify the export is still current.","Hello,
+Our field-service export (updated 2026-12-11T07:00:00+05:30) shows ticket SR-40087 for Split AC scheduled on 2026-12-12, 14:00-17:00. This is the latest status in that export; we cannot confirm live technician location from it.
 
-Thanks for contacting us about your account request. We’ve linked this to support ticket t-102. A support agent will review the details and follow up.
-
-Best,
+Please reply if this appointment no longer works for you.
 Support","false"
-"m-003","cora@example.test","Refund still missing","t-103","billing","normal","human_review","Sensitive request or action; an agent must verify and decide.","Hi cora,
+"m06","2026-12-11T09:20:00+05:30","Invoice 2291 – payment reminder","Dear team, this is a reminder that invoice 2291 for compressor spares (Lot 14) is overdue by 21 days. Kindly arrange payment. Regards, Accounts, Sharma Cooling Components Pvt Ltd.","payment_vendor","","human_review","Not a routine customer service request; route to the appropriate team.","","false"
+"m07","2026-12-11T09:41:00+05:30","Re: Where is my technician?","Following up on my earlier mail. Still nobody. SR-40112. It is 9:40 now.","service_status","SR-40112","human_review","Repeated contact on SR-40112; prioritize a human follow-up.","","false"
+"m08","2026-12-11T10:02:00+05:30","Warranty claim documents","Attaching my Aadhaar for the warranty claim as your technician asked. Aadhaar no [REDACTED ID]. Ticket SR-40141. Invoice also attached.","account_or_identity","SR-40141","human_review","Sensitive identity information: use an approved secure process; do not repeat or request ID by email.","","false"
+"m09","2026-12-11T10:18:00+05:30","When will my service happen","Ticket SR-40155. Please confirm the date.","service_status","SR-40155","draft_for_review","Routine service-status request matched to a ticket; verify the export is still current.","Hello,
+Our field-service export (updated 2026-12-11T07:00:00+05:30) shows ticket SR-40155 for Dishwasher scheduled on 2026-12-15, 10:00-13:00. This is the latest status in that export; we cannot confirm live technician location from it.
 
-Thanks for contacting us about your billing question. We’ve linked this to support ticket t-103. A support agent will review the details and follow up.
-
-Best,
+Please reply if this appointment no longer works for you.
 Support","false"
-"m-004","dev@example.test","App crashes on launch","t-104","other","normal","draft_for_review","Routine acknowledgement can be reviewed before sending.","Hi dev,
+"m10","2026-12-11T10:33:00+05:30","Status","SR-40102 status please","service_status","SR-40102","draft_for_review","Routine service-status request matched to a ticket; verify the export is still current.","Hello,
+The latest export shows ticket SR-40102 for Chimney is awaiting a part. It does not include an estimated visit date. Our team will need to confirm the next update.
 
-Thanks for contacting us about your message. We’ve linked this to support ticket t-104. A support agent will review the details and follow up.
-
-Best,
 Support","false"
-"m-005","eli@example.test","Please cancel my subscription","t-105","billing","normal","human_review","Sensitive request or action; an agent must verify and decide.","Hi eli,
+"m11","2026-12-11T10:59:00+05:30","Burning smell from the microwave","The microwave started smelling of burning plastic while heating milk and the display went off. I have unplugged it. Is it safe to use? Do I need a technician? Model KMW-25, bought in October.","safety","","human_review","Safety concern: urgent agent review; do not give a safety assurance.","","false"
+"m12","2026-12-11T11:14:00+05:30","Service request status","Can you tell me when SR-40099 is scheduled? I need to take leave from work.","service_status","SR-40099","human_review","Repeated contact on SR-40099; prioritize a human follow-up.","","false"
+"m13","2026-12-11T11:40:00+05:30","Cancel my service request","Please cancel SR-40126, I got it fixed locally.","cancel_request","SR-40126","human_review","Financial or service change requested; export cannot authorize the action.","","false"
+"m14","2026-12-11T12:05:00+05:30","Status update needed","SR-4011 status please, booked on Monday.","service_status","","human_review","Ticket reference is incomplete or malformed; do not guess a match.","","false"
+"m15","2026-12-11T12:22:00+05:30","Re: Re: Where is my technician?","Third mail. SR-40112. I took the day off for this. Very disappointed.","complaint","SR-40112","human_review","Complaint or repeated contact: route to a person for investigation and response.","","false"
+"m16","2026-12-11T12:48:00+05:30","Partnership","Hi, we run an AI customer support platform used by 200+ brands. Would love 15 minutes to show you how we can cut your ticket volume by 60%.","sales_or_partnership","","human_review","Not a routine customer service request; route to the appropriate team.","","false"
+"m17","2026-12-11T13:10:00+05:30","Technician visit","My service SR-40144 - is it confirmed for tomorrow?","service_status","SR-40144","draft_for_review","Routine service-status request matched to a ticket; verify the export is still current.","Hello,
+Our field-service export (updated 2026-12-11T07:00:00+05:30) shows ticket SR-40144 for Split AC scheduled on 2026-12-12, 14:00-17:00. This is the latest status in that export; we cannot confirm live technician location from it.
 
-Thanks for contacting us about your billing question. We’ve linked this to support ticket t-105. A support agent will review the details and follow up.
-
-Best,
+Please reply if this appointment no longer works for you.
 Support","false"
-"m-006","faye@example.test","Double charged","t-106","billing","high","human_review","Ticket priority is high; route to an agent.","Hi faye,
+"m18","2026-12-11T13:36:00+05:30","Refund status KH-77960","Returned the air fryer last week. When will I get my money back?","refund","","human_review","Financial or service change requested; export cannot authorize the action.","","false"
+"m19","2026-12-11T14:02:00+05:30","Status","Hi, SR-40118, any update?","service_status","SR-40118","draft_for_review","Routine service-status request matched to a ticket; verify the export is still current.","Hello,
+Our field-service export (updated 2026-12-11T07:00:00+05:30) shows ticket SR-40118 for Water purifier scheduled on 2026-12-13, 10:00-13:00. This is the latest status in that export; we cannot confirm live technician location from it.
 
-Thanks for contacting us about your billing question. We’ve linked this to support ticket t-106. A support agent will review the details and follow up.
-
-Best,
+Please reply if this appointment no longer works for you.
 Support","false"
-"m-007","gus@example.test","Change shipping address","t-107","account_change","normal","draft_for_review","Routine acknowledgement can be reviewed before sending.","Hi gus,
+"m20","2026-12-11T14:25:00+05:30","Wrong technician behaviour","The technician who came yesterday for SR-40093 was rude to my mother and asked for ₹500 extra in cash 'for parts'. Is this your policy?","complaint","SR-40093","human_review","Complaint or repeated contact: route to a person for investigation and response.","","false"
+"m21","2026-12-11T15:01:00+05:30","Service date?","Ticket SR-40160, when is the visit?","service_status","SR-40160","human_review","No matching ticket in this export; verify before replying with account-specific information.","","false"
+"m22","2026-12-11T15:30:00+05:30","Status please","SR-40099 again. Is it tomorrow or not?","complaint","SR-40099","human_review","Complaint or repeated contact: route to a person for investigation and response.","","false"
+"m23","2026-12-11T16:12:00+05:30","Geyser installation","I want to book installation for a new geyser I bought from Amazon. How do I do that?","installation","","human_review","No matching ticket in this export; verify before replying with account-specific information.","","false"
+"m24","2026-12-11T16:40:00+05:30","service request","sr 40133 kab hoga please batao","service_status","SR-40133","draft_for_review","Routine service-status request matched to a ticket; verify the export is still current.","Hello,
+Our field-service export (updated 2026-12-11T07:00:00+05:30) shows ticket SR-40133 for Microwave scheduled on 2026-12-14, 14:00-17:00. This is the latest status in that export; we cannot confirm live technician location from it.
 
-Thanks for contacting us about your account request. We’ve linked this to support ticket t-107. A support agent will review the details and follow up.
-
-Best,
-Support","false"
-"m-008","hana@example.test","Your site says my account is locked","t-108","security","high","human_review","Ticket priority is high; route to an agent.","Hi hana,
-
-Thanks for contacting us about your security concern. We’ve linked this to support ticket t-108. A support agent will review the details and follow up.
-
-Best,
-Support","false"
-"m-009","ivan@example.test","Feature request: dark mode","t-109","policy_question","low","draft_for_review","Routine acknowledgement can be reviewed before sending.","Hi ivan,
-
-Thanks for contacting us about your question. We’ve linked this to support ticket t-109. A support agent will review the details and follow up.
-
-Best,
-Support","false"
-"m-010","joy@example.test","Invoice copy","t-110","billing","low","draft_for_review","Routine acknowledgement can be reviewed before sending.","Hi joy,
-
-Thanks for contacting us about your billing question. We’ve linked this to support ticket t-110. A support agent will review the details and follow up.
-
-Best,
-Support","false"
-"m-011","kai@example.test","Package marked delivered but missing","t-111","delivery","high","human_review","Ticket priority is high; route to an agent.","Hi kai,
-
-Thanks for contacting us about your delivery question. We’ve linked this to support ticket t-111. A support agent will review the details and follow up.
-
-Best,
-Support","false"
-"m-012","lia@example.test","I was charged after cancelling","t-112","billing","high","human_review","Ticket priority is high; route to an agent.","Hi lia,
-
-Thanks for contacting us about your billing question. We’ve linked this to support ticket t-112. A support agent will review the details and follow up.
-
-Best,
-Support","false"
-"m-013","max@example.test","Can I return these shoes?","t-113","policy_question","normal","draft_for_review","Routine acknowledgement can be reviewed before sending.","Hi max,
-
-Thanks for contacting us about your question. We’ve linked this to support ticket t-113. A support agent will review the details and follow up.
-
-Best,
-Support","false"
-"m-014","nia@example.test","Possible security issue","t-114","security","urgent","human_review","Ticket priority is urgent; route to an agent.","Hi nia,
-
-Thanks for contacting us about your security concern. We’ve linked this to support ticket t-114. A support agent will review the details and follow up.
-
-Best,
-Support","false"
-"m-015","omar@example.test","Warranty claim","t-115","product_issue","normal","draft_for_review","Routine acknowledgement can be reviewed before sending.","Hi omar,
-
-Thanks for contacting us about the issue you reported. We’ve linked this to support ticket t-115. A support agent will review the details and follow up.
-
-Best,
-Support","false"
-"m-016","pia@example.test","Need to speak to a manager","t-116","escalation","high","human_review","Ticket priority is high; route to an agent.","Hi pia,
-
-Thanks for contacting us about your request. We’ve linked this to support ticket t-116. A support agent will review the details and follow up.
-
-Best,
-Support","false"
-"m-017","quinn@example.test","Promo code not working","t-117","product_issue","normal","draft_for_review","Routine acknowledgement can be reviewed before sending.","Hi quinn,
-
-Thanks for contacting us about the issue you reported. We’ve linked this to support ticket t-117. A support agent will review the details and follow up.
-
-Best,
-Support","false"
-"m-018","rae@example.test","Update email on account","t-118","account_change","high","human_review","Ticket priority is high; route to an agent.","Hi rae,
-
-Thanks for contacting us about your account request. We’ve linked this to support ticket t-118. A support agent will review the details and follow up.
-
-Best,
-Support","false"
-"m-019","sam@example.test","Order arrived damaged","t-119","delivery","normal","draft_for_review","Routine acknowledgement can be reviewed before sending.","Hi sam,
-
-Thanks for contacting us about your delivery question. We’ve linked this to support ticket t-119. A support agent will review the details and follow up.
-
-Best,
-Support","false"
-"m-020","tess@example.test","What's included in the starter plan?","t-120","policy_question","low","draft_for_review","Routine acknowledgement can be reviewed before sending.","Hi tess,
-
-Thanks for contacting us about your question. We’ve linked this to support ticket t-120. A support agent will review the details and follow up.
-
-Best,
-Support","false"
-"m-021","uma@example.test","I don't recognize this order","t-121","security","urgent","human_review","Ticket priority is urgent; route to an agent.","Hi uma,
-
-Thanks for contacting us about your security concern. We’ve linked this to support ticket t-121. A support agent will review the details and follow up.
-
-Best,
-Support","false"
-"m-022","vic@example.test","Late delivery for event","t-122","delivery","high","human_review","Ticket priority is high; route to an agent.","Hi vic,
-
-Thanks for contacting us about your delivery question. We’ve linked this to support ticket t-122. A support agent will review the details and follow up.
-
-Best,
-Support","false"
-"m-023","wen@example.test","Can't export my data","t-123","account_change","high","human_review","Ticket priority is high; route to an agent.","Hi wen,
-
-Thanks for contacting us about your account request. We’ve linked this to support ticket t-123. A support agent will review the details and follow up.
-
-Best,
-Support","false"
-"m-024","xiu@example.test","Thanks!","t-124","positive_feedback","low","draft_for_review","Routine acknowledgement can be reviewed before sending.","Hi xiu,
-
-Thanks for letting us know. I’m glad the replacement is working well.
-
-Best,
+Please reply if this appointment no longer works for you.
 Support","false"
